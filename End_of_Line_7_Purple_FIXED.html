@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d18">
+<title>END OF LINE | 7 Purple</title>
+<style>
+:root {
+  --purple: #b99be9;
+  --muted: #bcb5c9;
+  --white: #f8f6fb;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; color: var(--white);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.65; overflow-x: hidden;
+  background: linear-gradient(155deg, #100b1c 0%, #24212d 37%, #77727f 53%, #292333 72%, #0b0912 100%);
+  background-attachment: fixed;
+}
+.rain {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  opacity: .42;
+  background: radial-gradient(ellipse at 15% 18%, rgba(172,137,220,.12), transparent 35%),
+              radial-gradient(ellipse at 85% 65%, rgba(215,207,229,.10), transparent 32%);
+}
+.rain i {
+  position: absolute; top: -90px; width: 1px; height: 48px;
+  background: linear-gradient(transparent, rgba(231,226,242,.55));
+  animation: rainFall linear infinite;
+}
+@keyframes rainFall { to { transform: translate3d(-24px, 115vh, 0); } }
+.page {
+  width: min(820px, 100%); margin: auto; padding: 22px 18px 48px;
+  position: relative; z-index: 1;
+}
+.hero {
+  min-height: 340px; display: grid; place-items: center; text-align: center;
+  padding: 48px 20px; border: 1px solid rgba(226,213,247,.19);
+  border-radius: 26px; overflow: hidden; position: relative;
+  background: linear-gradient(145deg, rgba(105,78,145,.24), rgba(255,255,255,.035));
+  box-shadow: 0 18px 55px rgba(0,0,0,.22), 0 0 35px rgba(172,137,220,.08);
+}
+.hero::after {
+  content: ""; position: absolute; inset: -50%;
+  background: linear-gradient(110deg, transparent 42%, rgba(255,255,255,.07) 50%, transparent 58%);
+  transform: translateX(-45%); animation: heroShine 9s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes heroShine { 50%,100% { transform: translateX(45%); } }
+.eyebrow { color: #d0b8f3; font-size: .76rem; font-weight: 850; letter-spacing: .28em; text-transform: uppercase; }
+h1 {
+  margin: 13px 0 4px; font-size: clamp(3.2rem, 12vw, 7rem);
+  line-height: .92; letter-spacing: -.075em; font-weight: 950;
+  text-shadow: 0 0 24px rgba(201,177,239,.23);
+  animation: titleGlow 4s ease-in-out infinite;
+}
+@keyframes titleGlow { 50% { text-shadow: 0 0 38px rgba(220,202,250,.45); } }
+.class-tag { margin-top: 20px; color: #e0d7ee; letter-spacing: .19em; font-size: .85rem; }
+.hero-line { width: 58px; height: 3px; background: var(--purple); margin: 24px auto 0; border-radius: 8px; }
+.section { margin-top: 25px; }
+.message, .roster {
+  border: 1px solid rgba(220,205,245,.16); border-radius: 22px;
+  background: rgba(12,10,19,.42); backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.message { padding: 28px clamp(18px, 5vw, 42px); }
+.message h2, .roster h2 { margin: 0 0 14px; font-size: 1.08rem; letter-spacing: .12em; text-transform: uppercase; }
+.message p { color: #e7e1ef; margin: 12px 0; }
+.message .final { margin-top: 22px; color: white; font-size: clamp(1.35rem, 4vw, 1.9rem); font-weight: 900; }
+.roster { padding: 25px clamp(15px, 4vw, 32px); }
+.roster-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.count { color: #d6c3f2; border: 1px solid rgba(190,160,230,.35); padding: 4px 10px; border-radius: 999px; font-size: .72rem; font-weight: 850; letter-spacing: .08em; }
+.roster-intro { color: var(--muted); margin: -2px 0 20px; font-size: .9rem; }
+.names { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.name-card {
+  width: min(100%, 540px); min-height: 54px; padding: 12px 16px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  border: 1px solid rgba(230,230,240,.19); border-radius: 13px;
+  color: #f7f7fa; text-align: center; text-transform: uppercase;
+  font-size: clamp(.96rem, 3vw, 1.15rem); font-weight: 800; letter-spacing: .1em;
+  background: linear-gradient(105deg, rgba(8,8,12,.9), rgba(110,108,119,.3), rgba(255,255,255,.07), rgba(8,8,12,.9));
+  box-shadow: 0 7px 22px rgba(0,0,0,.14);
+  opacity: 0; transform: translateY(22px) scale(.975); filter: blur(4px);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.75,.2,1), filter .65s ease, box-shadow .5s ease;
+}
+.name-card.visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+.name-card.visible:nth-child(odd) { box-shadow: 0 0 18px rgba(255,255,255,.08); }
+.name-card.blessed {
+  border-color: rgba(255,255,255,.48);
+  box-shadow: 0 0 22px rgba(255,255,255,.14), inset 0 0 20px rgba(255,255,255,.05);
+}
+.owner-badge {
+  display: inline-flex; align-items: center; padding: 4px 8px;
+  border-radius: 999px; color: #15141a; background: linear-gradient(110deg, #fff, #c5c5cd, #fff);
+  font-size: .57rem; font-weight: 950; letter-spacing: .13em;
+  box-shadow: 0 0 12px rgba(255,255,255,.25);
+}
+.name-card.neema {
+  color: #ffe0f8; border-color: rgba(255,130,222,.65);
+  background: linear-gradient(110deg, rgba(54,12,54,.97), rgba(132,44,123,.7), rgba(49,20,76,.96));
+  text-shadow: 0 0 8px rgba(255,104,218,.8), 2px 0 rgba(255,70,190,.4), -2px 0 rgba(173,95,255,.4);
+  box-shadow: 0 0 20px rgba(216,74,190,.2), inset 0 0 16px rgba(205,87,220,.1);
+}
+.name-card.neema.visible { animation: neemaFlicker 3.8s steps(1,end) infinite; }
+@keyframes neemaFlicker {
+  0%,90%,100% { filter: none; }
+  91% { filter: brightness(1.35) hue-rotate(15deg); transform: translateX(2px); }
+  93% { filter: brightness(.9) hue-rotate(-12deg); transform: translateX(-2px); }
+  95% { filter: none; transform: translateX(0); }
+}
+.roster-end { text-align: center; color: #d5b9f4; font-weight: 950; letter-spacing: .13em; margin: 24px 0 2px; }
+footer { text-align: center; margin-top: 27px; padding: 22px 10px 5px; color: var(--muted); font-size: .85rem; }
+.made { color: var(--white); font-weight: 900; letter-spacing: .16em; }
+.planned { margin-top: 5px; }
+.helpers { margin-top: 17px; color: #ded3f4; }
+.helper-name { color: #d2b5f0; font-weight: 800; }
+@media (max-width: 600px) {
+  .page { padding: 11px 10px 28px; }
+  .hero { min-height: 265px; padding: 38px 12px; border-radius: 19px; }
+  .message, .roster { border-radius: 17px; }
+  .message { padding: 22px 16px; }
+  .roster { padding: 21px 13px; }
+  .name-card { min-height: 49px; padding: 10px 9px; letter-spacing: .07em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .name-card { opacity: 1; transform: none; filter: none; }
+}
+</style>
+</head>
+<body>
+<div class="rain" id="rain" aria-hidden="true"></div>
+<main class="page">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">One last chapter</div>
+      <h1>END OF<br>LINE</h1>
+      <div class="class-tag">7 PURPLE · THE FINAL CHAPTER</div>
+      <div class="hero-line"></div>
+    </div>
+  </header>
+
+  <section class="section message">
+    <h2>One Final Goodbye</h2>
+    <p>We kinda had fun as 7 Purple.</p>
+    <p>We had Tr John, the lessons, the jokes, the moments and everything in between. We kinda enjoyed it, even when we probably wouldn't admit it.</p>
+    <p>We used to ask, <em>“When will this year end?”</em></p>
+    <p>Well, it's already ending now.</p>
+    <p>And just like that, 7 Purple becomes a memory. Next year we're in Class 8. A new class, a new chapter and new experiences are waiting.</p>
+    <p class="final">So here's one final goodbye, 7 Purple.</p>
+  </section>
+
+  <section class="section roster" id="roster-section">
+    <div class="roster-head">
+      <h2>The People of 7 Purple</h2>
+      <span class="count">33 CLASSMATES</span>
+    </div>
+    <p class="roster-intro">Every name. Every memory. One last roll call.</p>
+    <ol class="names" id="class-credits">
+        <li class="name-card">Kitonyo</li>
+        <li class="name-card">Maggy</li>
+        <li class="name-card">Maureen</li>
+        <li class="name-card">Christine</li>
+        <li class="name-card blessed">Blessed<span class="owner-badge">OWNER</span></li>
+        <li class="name-card">Blessing</li>
+        <li class="name-card">Julian</li>
+        <li class="name-card">Julianna</li>
+        <li class="name-card neema">Neema</li>
+        <li class="name-card">Shanice</li>
+        <li class="name-card">Petronilla</li>
+        <li class="name-card">Marcela</li>
+        <li class="name-card">Mitchell</li>
+        <li class="name-card">Melisa</li>
+        <li class="name-card">Miriam</li>
+        <li class="name-card">Lydia</li>
+        <li class="name-card">Wayne</li>
+        <li class="name-card">Andrine</li>
+        <li class="name-card">Aldrick</li>
+        <li class="name-card">Ryan</li>
+        <li class="name-card">Bornface</li>
+        <li class="name-card">Eben</li>
+        <li class="name-card">Samuel</li>
+        <li class="name-card">Max</li>
+        <li class="name-card">Stephano</li>
+        <li class="name-card">Tandeus</li>
+        <li class="name-card">Silvester</li>
+        <li class="name-card">Reagan</li>
+        <li class="name-card">Baraka</li>
+        <li class="name-card">Mulu</li>
+        <li class="name-card">Fabiana</li>
+        <li class="name-card">Fabian</li>
+        <li class="name-card">Eliza</li>
+    </ol>
+    <p class="roster-end">AND THAT WAS 7 PURPLE.</p>
+  </section>
+
+  <footer>
+    <div class="made">MADE BY TEAM-HUN OS</div>
+    <div class="planned">Planned by Blessed and B3n</div>
+    <div class="helpers">Helpers<br><span class="helper-name">Neema</span> · Helped to write all classmates' names</div>
+  </footer>
+</main>
+<script>
+(function () {
+  // Light rain: deliberately limited for smooth performance on older phones/tablets.
+  var rain = document.getElementById('rain');
+  if (rain && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (var i = 0; i < 30; i++) {
+      var drop = document.createElement('i');
+      drop.style.left = (Math.random() * 100) + '%';
+      drop.style.animationDuration = (1.2 + Math.random() * 1.4) + 's';
+      drop.style.animationDelay = (-Math.random() * 3) + 's';
+      drop.style.opacity = (0.15 + Math.random() * 0.4).toFixed(2);
+      rain.appendChild(drop);
+    }
+  }
+
+  // Each classmate reveals as the viewer scrolls down to their name.
+  var cards = document.querySelectorAll('.name-card');
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -25px 0px' });
+    cards.forEach(function (card) { observer.observe(card); });
+  } else {
+    cards.forEach(function (card) { card.classList.add('visible'); });
+  }
+})();
+</script>
+</body>
+</html>
